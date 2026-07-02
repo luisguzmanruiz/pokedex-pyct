@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/list-pokemons"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="text-transform:capitalize;">{{ pokemon?.name }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-loading [isOpen]="isLoading" message="Cargando..."></ion-loading>
+
+  <div *ngIf="pokemon">
+    <ion-img [src]="pokemon.sprites.other['official-artwork'].front_default"></ion-img>
+
+    <ion-card>
+      <ion-card-content>
+
+        <h2>Tipos</h2>
+        <ion-chip *ngFor="let t of pokemon.types" color="primary">
+          <ion-label style="text-transform:capitalize;">{{ t.type.name }}</ion-label>
+        </ion-chip>
+
+        <h2 style="margin-top:16px;">Estadísticas</h2>
+        <div *ngFor="let s of pokemon.stats">
+          <p style="text-transform:capitalize;">{{ s.stat.name }}: {{ s.base_stat }}</p>
+          <ion-progress-bar [value]="getStatPercent(s.base_stat)" color="danger"></ion-progress-bar>
+        </div>
+
+        <h2 style="margin-top:16px;">Info</h2>
+        <p>Altura: {{ pokemon.height / 10 }} m</p>
+        <p>Peso: {{ pokemon.weight / 10 }} kg</p>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>
